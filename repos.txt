@@ -1,0 +1,26 @@
+# Repos setup.sh clones into the parent folder, beside StarlinkAI.
+# One per line: <folder name> <clone url>. Blank lines and # comments are skipped.
+# setup.sh and session-start.sh read this file and nothing else.
+
+# Cloudera Operators
+ClouderaStreamingOperators https://github.com/cldr-steven-matison/ClouderaStreamingOperators.git
+
+# NiFi and MiNiFi (NiFiandAi is the nifi-and-ai skill)
+NiFiandAi https://github.com/cldr-steven-matison/NiFiandAi.git
+NiFi2-Processor-Playground https://github.com/cldr-steven-matison/NiFi2-Processor-Playground.git
+MiNiFi-C-Object-Detection https://github.com/cldr-steven-matison/MiNiFi-C-Object-Detection.git
+MiNiFi-Kubernetes-Playground https://github.com/cldr-steven-matison/MiNiFi-Kubernetes-Playground.git
+
+# The Complete Guide to Edge Flow Management
+EdgeFlowManager https://github.com/cldr-steven-matison/EdgeFlowManager.git
+
+# TunaStarlink/tuna-starlink-app has been renamed PlanetHack.
+# GitHub redirects the old name, so this is the one clone.
+PlanetHack https://github.com/TunaStarlink/PlanetHack.git
+
+# Private. In-channel Twitch chat bots, including TwitchChatListenerProcessor.
+# The public mirror of that processor is NiFi2-Processor-Playground, above.
+streamers-do https://github.com/TunaStarlink/streamers-do.git
+
+# streamers-app and x-loops are disabled. Do not add them back.
+# See docs/context.md.
