@@ -34,10 +34,12 @@ fi
 echo "== labels"
 if command -v gh >/dev/null 2>&1 && gh repo view >/dev/null 2>&1; then
   while IFS='|' read -r n c d; do
-    if gh label create "$n" --color "$c" --description "$d" >/dev/null 2>&1; then
+    if err="$(gh label create "$n" --color "$c" --description "$d" 2>&1)"; then
       echo "  made   $n"
-    else
+    elif printf '%s\n' "$err" | grep -qi 'already exists'; then
       echo "  have   $n"
+    else
+      echo "  FAILED $n ($(printf '%s' "$err" | head -n 1))"
     fi
   done <<'EOF'
 status:todo|ededed|Filed, not picked up
