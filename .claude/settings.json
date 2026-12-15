@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "STARLINK_HOOK=claude bash \"$CLAUDE_PROJECT_DIR/session-start.sh\"",
+            "timeout": 90,
+            "statusMessage": "Pulling repos, listing tasks"
+          }
+        ]
+      }
+    ]
+  }
+}
