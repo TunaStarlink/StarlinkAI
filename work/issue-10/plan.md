@@ -1,8 +1,8 @@
 # PlanetHack and PlanetHack-X deploy
 
-A push to `main` redeploys the droplet. A push to `dev` updates the unit on this machine.
+PlanetHack has no dev branch. A push to `local` redeploys the Studio. A push to `main` redeploys the public page.
 
-- PlanetHack `d02218e` copies the public page to planethack.space from `main`, and to http://127.0.0.1:8015/ from `dev`. `feed.json`, `media/`, and Caddy stay put. The studio checkout is not part of that deploy.
+- PlanetHack `385f255`. `local` publishes the Studio onto `~/PlanetHack` and restarts `tuna-starlink.service` at http://127.0.0.1:8010/. It leaves `art/`, `.venv`, and `.env.local` alone, and it stops if that checkout has uncommitted tracked changes. `main` copies the public page to planethack.space. `feed.json`, `media/`, and Caddy stay put.
 - PlanetHack-X `08387f6` copies the app to `/opt/planethack-x` and restarts `planethack-x.service`. The droplet uses the dev X app client id and secret, and its own Fernet key.
 - This machine serves PlanetHack-X at http://127.0.0.1:8020/x/.
 
