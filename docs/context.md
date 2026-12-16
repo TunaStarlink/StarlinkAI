@@ -16,6 +16,17 @@ Other layouts, for reference when a task is about how things operate:
 
 `tuna-starlink-app` is being renamed PlanetHack. GitHub already serves that repo as [TunaStarlink/PlanetHack](https://github.com/TunaStarlink/PlanetHack); the old name redirects, and `repos.txt` clones it once, as `PlanetHack`.
 
+## PlanetHack
+
+The public site and the poster are different.
+
+- https://planethack.space/ is the television. A push to `main` copies that page to the droplet. It does not generate and it does not post. It does not start `tuna-starlink`.
+- The Studio is `tuna-starlink.service` on this machine, http://127.0.0.1:8010/. A push to `local` copies the Studio and restarts that unit. The restart reads `backend/.env.local` and does not change it.
+
+`SCHEDULE_ENABLED` stays `false`. `true` arms a job at minute 0 of every second hour, America/New_York: the process generates a plate and posts it to `X_ACCOUNT_HANDLE`. `AUTO_PUBLISH` does not stop that job. Deploying the site, restarting the unit, or "turning the site on" does not set the flag and does not authorize a restart while the flag is true. If it is true, leave the unit alone and ask Steven.
+
+A plate is posted only when Steven presses Post to X, or when a Generate he started has `AUTO_PUBLISH=true`, or when he has said to turn the scheduler on.
+
 ## PlanetHack-X
 
 The first app built from this framework is PlanetHack-X. It gets its own repo, created later. It is not this repo, and it is not PlanetHack.
